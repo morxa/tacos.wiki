@@ -1,3 +1,3 @@
 * [Home](Home)
-* [Getting started](Getting started)
-* [Case Studies](Case studies)
+* [Getting started](Getting-started)
+* [Case studies](Case-Studies)

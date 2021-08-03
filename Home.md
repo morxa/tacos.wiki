@@ -1,1 +1,1 @@
-Welcome to the tacos wiki!
+Welcome to the wiki-page of the tool TACoS!

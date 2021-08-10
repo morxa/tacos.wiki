@@ -7,16 +7,9 @@ The following packages and libraries are needed in order to compile TACoS
 
 ## Compiling
 
-TACoS is a CMake-based project with a default out-of-source build. To compile the library, after cloning the repository, perform the following steps (assuming you have cloned the repository into the folder "tacos"):
+TACoS is a CMake-based project with a default out-of-source build. To compile the library, after cloning the repository, perform the following steps:
 
-`tacos$ mkdir build && cd build`
+    $ cmake -B build
+    $ cmake --build build # optionally add -j`nproc` to build with multiple parallel jobs
 
-to create a build folder and cd into it.
-
-`tacos/build$ cmake ..`
-
-to invoke cmake to configure the project and create a Makefile.
-
-`tacos/build$ make <target>`
-
-to build the library (replace <target> by a desired CMake-target, leave empty to build the library and tests).
+This will run cmake and then build all default targets. The resulting binaries and libaries will be in `./build`.

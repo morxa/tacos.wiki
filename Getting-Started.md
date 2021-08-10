@@ -3,7 +3,22 @@ In the following we provide information on how to build TACoS on a Linux system 
 ## Dependencies
 
 The following packages and libraries are needed in order to compile TACoS
-* libformat-dev
+* cmake (Ubuntu: cmake, Fedora: cmake)
+* pkg-config (Ubuntu: ?, Fedora: pkgconfig)
+* fmt (Ubuntu: libformat-dev, Fedora: fmt-devel)
+* spdlog (Ubuntu: ?, Fedora: spdlog-devel)
+* boost (Ubuntu: ?, Fedora: boost-devel)
+* protobuf (Ubuntu: ?, Fedora: protobuf-devel)
+* range-v3 (Ubuntu: ?, Fedora: range-v3-devel)
+* graphviz (Ubuntu: ?, Fedora: graphviz-devel)
+
+To install all dependencies on Ubuntu, run:
+
+    ?
+
+To install all dependencies on Fedora, run:
+
+    sudo dnf install cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
 
 ## Compiling
 

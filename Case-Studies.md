@@ -2,18 +2,37 @@
 
 ## Railroad
 This is a variant of the train-gate controller (see e.g., Alur et al.: "Parametric real-time reasoning". In: STOC (1993)) in which a train approaches a crossing, and the controller needs to open and close the gate such that the train can pass. 
-In our case study, the problem is modeled as product of two timed automata, one for the train and one for the gate. 
+In our case study, the problem is modeled as product of two timed automata, one for the train (left) and one for the gate (right).
+
+### The train (left) and the gate (right)
+[[/images/railroad1_train.svg|The model of the train in the railroad1 problem]]
+[[/images/railroad1_crossing_1.svg|The model of the crossing in the railroad1 problem]]
+
+### The plant, which is the product of the train and the plant automaton
+[[/images/railroad1_plant.svg|The resulting plant, which is the product of the train automaton and the crossing automaton]]
+
+### Actions
 The train performs the uncontrollable actions _get near_, _enter_, _leave_, _travel_ in sequence, i.e., approaches and passes through the gate section. 
 The gate may perform the controllable actions _start close_,_start open_, _finish close_, _finish open_ to change its state. 
+
+### Specification
 The composed system is declared safe if the gate is closed when the train enters and opens after the train leaves the crossing. 
  
    The undesired behavior is given by the MTL-specification 
     _enter Ũ ¬finish close ∨ start open Ũ ¬leave ∨ travel Ũ ¬finish open_
 
-
+### Scaling
 Additionally, we have parameterized the problem by the number of crossings and the time it takes the train to reach each crossing.
 For instance, Railroad(4,8) identifies the problem with two crossings and a duration of 4 and 8 time units before reaching the first, 
 respectively the second crossing.
+
+### Example search
+
+An exemplary search graph is shown below (only explored nodes are displayed):
+[[/images/railroad1_search_graph.svg|A search graph for the railroad1 problem]]
+
+The respective controller looks as follows:
+[[/images/railroad1_controller.svg|A controller for the railroad1 problem]]
 
 ## Robot
 A robot transports goods between stations (based on Viehmann et al.: "Transforming robotic plans with timed

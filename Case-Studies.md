@@ -17,9 +17,10 @@ The gate may perform the controllable actions _start close_,_start open_, _finis
 
 ### Specification
 The composed system is declared safe if the gate is closed when the train enters and opens after the train leaves the crossing. 
- 
-   The undesired behavior is given by the MTL-specification 
-    _enter Ũ ¬finish close ∨ start open Ũ ¬leave ∨ travel Ũ ¬finish open_
+
+The undesired behavior is given by the MTL-specification
+
+    enter Ũ ¬finish close ∨ start open Ũ ¬leave ∨ travel Ũ ¬finish open
 
 ### Scaling
 Additionally, we have parameterized the problem by the number of crossings and the time it takes the train to reach each crossing.

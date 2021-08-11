@@ -1,5 +1,7 @@
 # Benchmarks
 
+We ran [[Railroad|Case-Studies#Railroad]], [[Robot|Case-Studies#Robot]], and [[Conveyor Belt|Case-Studies#Conveyor-Belt]] with different settings.
+
 ## Building the benchmarks
 
 Enable the cmake option `BUILD_BENCHMARKS` and build with optimization enabled:

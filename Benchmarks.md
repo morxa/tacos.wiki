@@ -51,7 +51,7 @@ Created by running
 $ tacos_benchmark --benchmark_repetitions=5 --benchmark_out_format=csv --benchmark_out=benchmark.csv --benchmark_counters_tabular=true
 ```
 
-([Download csv](benchmark.csv))
+([Download csv](./benchmark.csv))
 
 |name                                                         |iterations|real_time  |cpu_time   |time_unit|controller_size|plant_size|pruned_tree_size|tree_size|
 |-------------------------------------------------------------|---------:|----------:|-----------|---------|---------------|----------|----------------|---------|

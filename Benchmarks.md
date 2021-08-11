@@ -51,6 +51,8 @@ Created by running
 $ tacos_benchmark --benchmark_repetitions=5 --benchmark_out_format=csv --benchmark_out=benchmark.csv --benchmark_counters_tabular=true
 ```
 
+([Download csv](benchmark.csv))
+
 |name                                                         |iterations|real_time  |cpu_time   |time_unit|controller_size|plant_size|pruned_tree_size|tree_size|
 |-------------------------------------------------------------|---------:|----------:|-----------|---------|---------------|----------|----------------|---------|
 |BM_Robot/single_heuristic/0/real_time_mean                   |         5|3.78349e+09|1.33067e+08|ns       |45             |12        |1828.8          |3910.4   |

@@ -29,7 +29,12 @@ To install all dependencies on Fedora, run:
 
 TACoS is a CMake-based project with a default out-of-source build. To compile the library, after cloning the repository, perform the following steps:
 
-    $ cmake -B build
-    $ cmake --build build # optionally add -j`nproc` to build with multiple parallel jobs
+1. Run cmake to configure the project:
 
-This will run cmake and then build all default targets. The resulting binaries and libaries will be in `./build`.
+        cmake -B build
+
+2. Build the project:
+
+        cmake --build build # optionally add -j`nproc` to build with multiple parallel jobs
+
+The resulting binaries and libaries will be in `./build`.

@@ -2,23 +2,28 @@ In the following we provide information on how to build TACoS on a Linux system 
 
 ## Dependencies
 
-The following packages and libraries are needed in order to compile TACoS
+The following packages and libraries are needed in order to compile TACoS:
 * cmake (Ubuntu: cmake, Fedora: cmake)
+* boost (Ubuntu: libboost-dev, Fedora: boost-devel)
+* protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
+* graphviz (Ubuntu: graphviz libgraphviz-dev, Fedora: graphviz-devel)
+
+The following dependencies are also needed, but will be fetched by cmake if not found on the system:
 * pkg-config (Ubuntu: pkg-config, Fedora: pkgconfig)
 * fmt (Ubuntu: libformat-dev, Fedora: fmt-devel)
 * spdlog (Ubuntu: libspdlog-dev, Fedora: spdlog-devel)
-* boost (Ubuntu: libboost-dev, Fedora: boost-devel)
-* protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
 * range-v3 (Ubuntu: librange-v3-dev, Fedora: range-v3-devel)
-* graphviz (Ubuntu: graphviz libgraphviz-dev, Fedora: graphviz-devel)
+* tinyxml2 (Ubuntu: tinyxml2-dev, Fedora: tinyxml2-devel)
+* Catch2 (Fedora: catch-devel)
+
 
 To install all dependencies on Ubuntu, run:
 
-    $ sudo apt install cmake pkg-config libformat-dev libspdlog-dev libboost-dev libprotobuf-dev librange-v3-dev graphviz libgraphviz-dev
+    sudo apt install cmake pkg-config libformat-dev libspdlog-dev libboost-dev libprotobuf-dev librange-v3-dev graphviz libgraphviz-dev
 
 To install all dependencies on Fedora, run:
 
-    $ sudo dnf install cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
+    sudo dnf install cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
 
 ## Compiling
 

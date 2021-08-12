@@ -6,7 +6,7 @@ The following packages and libraries are needed in order to compile TACoS:
 * cmake (Ubuntu: cmake, Fedora: cmake)
 * boost (Ubuntu: libboost-dev, Fedora: boost-devel)
 * protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
-* graphviz (Ubuntu: graphviz libgraphviz-dev, Fedora: graphviz-devel)
+* graphviz (Ubuntu: libgraphviz-dev, Fedora: graphviz-devel)
 
 The following dependencies are also needed, but will be fetched by cmake if not found on the system:
 * pkg-config (Ubuntu: pkg-config, Fedora: pkgconfig)

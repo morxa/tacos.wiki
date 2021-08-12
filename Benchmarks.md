@@ -4,10 +4,14 @@ We ran [[Railroad|Case-Studies#Railroad]], [[Robot|Case-Studies#Robot]], and [[C
 
 ## Building the benchmarks
 
-Enable the cmake option `BUILD_BENCHMARKS` and build with optimization enabled:
+Enable the cmake option `BUILD_BENCHMARKS` and use a build type with optimization:
 ```
-$ cmake -B build_benchmark -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_BENCHMARKS=ON
-$ cmake --build build_benchmark -j`nproc` --target tacos_benchmark
+cmake -B build_benchmark -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_BENCHMARKS=ON
+```
+
+Build the benchmark binary:
+```
+cmake --build build_benchmark -j`nproc` --target tacos_benchmark
 ```
 
 ## Running the benchmarks
@@ -17,7 +21,12 @@ Afterwards, run the benchmarks:
 ./build_benchmark/test/tacos_benchmark
 ```
 
-You can also run only a specific selection of benchmarks. To list all available benchmarks, run:
+You can also run only a specific selection of benchmarks, e.g., to select the railroad benchmarks, run:
+```
+./build_benchmark/test/tacos_benchmark --benchmark_filter="BM_Railroad"
+```
+
+To list all available benchmarks, run:
 ```
 ./build_benchmark/test/tacos_benchmark --benchmark_list_tests=true
 ```

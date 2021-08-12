@@ -59,7 +59,7 @@ BM_Railroad/scaled/4/2/0/
 
 Created by running
 ```
-$ tacos_benchmark --benchmark_repetitions=5 --benchmark_out_format=csv --benchmark_out=benchmark.csv --benchmark_counters_tabular=true
+tacos_benchmark --benchmark_repetitions=5 --benchmark_out_format=csv --benchmark_out=benchmark.csv --benchmark_counters_tabular=true
 ```
 
 ([Download csv](./benchmark.csv))

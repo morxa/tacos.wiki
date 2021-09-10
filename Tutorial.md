@@ -6,6 +6,6 @@
 * How to synthesize the controller
 
 # Protobuf Interface
-Hello protobuf!
+[Protobuf](Protobuf)
 * Syntax
 * How to parse input file

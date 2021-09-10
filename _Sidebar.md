@@ -1,5 +1,6 @@
 * [Home](Home)
 * [Getting started](Getting-started)
+* [Tutorial](Tutorial)
 * [Case studies](Case-Studies)
   * [Railroad](Case-Studies#railroad)
   * [Robot](Case-Studies#robot)

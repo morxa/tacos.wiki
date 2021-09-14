@@ -88,20 +88,38 @@ auto automaton = TA{{Location{0}, Location{1}},
                      };
 ```
 
-## Creation of MTL-formulas
+## MTL-formulas
 
 Formulas in metric temporal logic (MTL) in TACOS are used as a specification for controller synthesis. MTL-formulas over atomic propositions (APs, template type) are composed recursively using the following grammar: TBA
 
+We use the usual c++-operators as much as possible with the usual semantics (see [here](#examples) for examples).
+
 ### Examples
 
-The single terms (assuming ```std::string``` as a type for APs) can be created (from the namespace ```tacos::logic``` as follows:
+The single terms (assuming ```std::string``` as a type for APs) can be created (from the namespace ```tacos::logic```) as follows (we assume the atomic propositions ```a``` and ```b``` have been created before):
 * atomic propositions: ```auto ap = AtomicProposition<std::string>("a");```
-* negation (AP a): ``` auto not_a = !a;```
-* conjunction (APs a and b): ```auto a_and_b = a && b;``` 
-* disjunction (APs a and b): ```auto a_or_b = a || b;``` 
-* until (APs a and b): ```auto a_until_b = a.until(b);``` 
-* bounded until (APs a and b): ```auto a_until_b = a.until(b,{1,2});``` 
+* negation: ``` auto not_a = !a;```
+* conjunction: ```auto a_and_b = a && b;``` 
+* disjunction: ```auto a_or_b = a || b;``` 
+* until: ```auto a_until_b = a.until(b);``` 
+* bounded until (satisfied in [1,2]): ```auto a_until_b = a.until(b,{1,2});``` 
+* bounded dual until (satisfied in [3,4]): ```auto a_until_b = a.dual_until(b,[3,4]);``` 
 
+We use the constant ```MTLFormula::TRUE()``` to derive syntactic sugar, e.g., ```tacos::logic::finally(a,bound)``` and ```tacos::logic::globally(a,bound)``` where ```a``` is an MTL-Formula and ```bound``` is a time interval (tacos::utilities::arithmetic::Interval<double>).
+
+## Utility
+
+We can validate timed words (sequences of tuples of atomic propositions and time points) against MTL-specifications:
+
+```c++
+tacos::logic::AtomicProposition<std::string> a{"a"};
+tacos::logic::AtomicProposition<std::string> b{"b"};
+tacos::logic::MTLWord<std::string> word = {{{a}, 1},{{b}, 2},{{a}, 3}};
+
+bool a_true_at_one = word.satisfies(tacos::logic::finally(a, tacos::logic::TimeInterval{1,1}));
+```
+
+MTL-formulas can be brought to positive normal form using the member-function ```to_positive_normal_form()```, which recursively moves all negations inside the subformulas using standard transformations.
 
 
 ## Synthesizing a controller

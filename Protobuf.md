@@ -67,3 +67,23 @@ As an example,
 clock_constraints { clock: "c1" operand: LESS_EQUAL comparand: 2 }
 ```
 specifies to the constraint `c1 <= 2`.
+
+### Product Automata
+A `ProductAutomaton` is simply a message that contains repeated `automata` of type `TimedAutomaton`. Note that the `tacos` main binary expects a product automaton, therefore you can simply put multiple automata in the plant specification:
+```protobuf
+automata {
+  locations: "OPEN"
+  locations: "CLOSING"
+  locations: "CLOSED"
+  locations: "OPENING"
+  ...
+}
+automata {
+  locations: "FAR"
+  locations: "NEAR"
+  locations: "IN"
+  locations: "BEHIND"
+  ...
+}
+```
+This is the product of two automata with four locations each (transitions are omitted, see [railroad/plant.pbtxt](https://github.com/morxa/tacos/blob/main/test/data/railroad/plant.pbtxt) for a full example). 

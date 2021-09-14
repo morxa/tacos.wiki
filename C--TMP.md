@@ -94,8 +94,13 @@ Formulas in metric temporal logic (MTL) in TACOS are used as a specification for
 
 ### Examples
 
-The single terms (assuming ```std::string``` as a type for APs) can be created (from the namespace ```c++ tacos::logic``` as follows:
-* atomic propositions: ```c++ auto ap = AtomicProposition<std::string>("a");```
+The single terms (assuming ```std::string``` as a type for APs) can be created (from the namespace ```tacos::logic``` as follows:
+* atomic propositions: ```auto ap = AtomicProposition<std::string>("a");```
+* negation (AP a): ``` auto not_a = !a;```
+* conjunction (APs a and b): ```auto a_and_b = a && b;``` 
+* disjunction (APs a and b): ```auto a_or_b = a || b;``` 
+* until (APs a and b): ```auto a_until_b = a.until(b);``` 
+* bounded until (APs a and b): ```auto a_until_b = a.until(b,{1,2});``` 
 
 
 

@@ -58,7 +58,7 @@ using namespace tacos::automata;
 auto cc = ClockConstraint{"x",AtomicClockConstraintT<std::equal_to<Time>>(3)};
 ```
 
-## TA example(#ta-example)
+## TA example
 
 ## Creation of MTL-formulas
 

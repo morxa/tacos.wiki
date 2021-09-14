@@ -1,7 +1,7 @@
 TACoS supports protobuf as input and output format (both binary and pbtxt) for automata and formulas. This page explains TACoS' protocol format.
 
 ## Timed Automata
-See [ta.proto](https://github.com/morxa/tacos/blob/main/src/automata/ta.proto) for the full specification and [railroad/plant.pbtxt](https://github.com/morxa/tacos/blob/main/test/data/railroad/plant.pbtxt) for a full example.
+See [ta.proto](https://github.com/morxa/tacos/blob/main/src/automata/ta.proto) for the full specification and [railroad/plant.pbtxt](https://github.com/morxa/tacos/blob/main/examples/railroad/plant.pbtxt) for a full example.
 
 The timed automata protobuf format is specified in the `tacos.automata.ta.proto` package.
 
@@ -86,4 +86,8 @@ automata {
   ...
 }
 ```
-This is the product of two automata with four locations each (transitions are omitted, see [railroad/plant.pbtxt](https://github.com/morxa/tacos/blob/main/test/data/railroad/plant.pbtxt) for a full example). 
+This is the product of two automata with four locations each (transitions are omitted, see [railroad/plant.pbtxt](https://github.com/morxa/tacos/blob/main/examples/railroad/plant.pbtxt) for a full example).
+
+## MTL
+See [mtl.proto](https://github.com/morxa/tacos/blob/main/src/mtl/mtl.proto) for the full specification and [railroad/spec.pbtxt](https://github.com/morxa/tacos/blob/main/examples/railroad/spec.pbtxt) for a full example.
+

@@ -124,9 +124,33 @@ MTL-formulas can be brought to positive normal form using the member-function ``
 
 ## Synthesizing a controller
 
-To synthesize a controller, given a plant and an MTL-specification, TACOS employs the approach presented by Bouyer et al.. The method operates in several stages
+To synthesize a controller, given a plant and an MTL-specification, TACOS employs the approach presented by Bouyer et al.. The method operates in several stages. We assume ```spec``` to be a MTL-formula over the set of atomic propositions ```actions``` and ```plant``` to be a timed automaton. The set of actions can be partitioned in uncontrollable *environment actions* and controllable *controller actions*.
 
 1) The MTL-specification is transformed into an alternating timed automaton (ATA)
-2) The product of the plant (given as a TA) and the specification-ATA is built
-3) An exhaustive search is performed on the product automaton, nodes in the resulting search tree are labelled throughout the process (whether the specification is satisfied in the respective subtree, or not)
+```c++
+[...]
+auto spec_ata = tacos::mtl_ata_translation::translate(spec, actions);
+
+```
+3) An exhaustive search is performed on the product automaton of the TA and the ATA (created internally), nodes in the resulting search tree are labelled throughout the process (whether the specification is satisfied in the respective subtree, or not)
+```c++
+[...]
+auto spec_ata = tacos::mtl_ata_translation::translate(spec, actions);
+// determines the largest constant used in the TA and in the ATA
+std::size_t K = std::max(plant.get_largest_constant(), spec.get_largest_constant());
+// the last parameter enables incremental labeling during search, otherwise searcher.label() needs to be called
+auto searcher = tacos::TreeSearch{plant,spec_ata,controller_actions,environment_actions,K,true};
+// build search tree, label directly. The passed flag enables multithreading if set to true.
+searcher.build_tree(false);
+```
 4) The resulting search tree is traversed to create a controller in case the specification can be satisfied in the root node.
+```c++
+[...]
+// build search tree, label directly. The passed flag enables multithreading if set to true.
+searcher.build_tree(false);
+// construct controller from resulting search tree
+auto controller = controller_synthesis::create_controller(searcher.get_root(),
+	                                                          controller_actions,
+	                                                          environment_actions,
+	                                                          K);
+```

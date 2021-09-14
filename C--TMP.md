@@ -85,7 +85,7 @@ auto automaton = TA{{Location{0}, Location{1}},
 		                  {{"x", AtomicClockConstraintT<std::greater_equal<Time>>(2)}},
 		                  {})
                       }
-                     }
+                     };
 ```
 
 ## Creation of MTL-formulas

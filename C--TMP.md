@@ -1,4 +1,3 @@
-The following tutorial is based on the example of the railroad system.
 
 ## Creation of timed automata
 
@@ -59,6 +58,27 @@ auto cc = ClockConstraint{"x",AtomicClockConstraintT<std::equal_to<Time>>(3)};
 ```
 
 ## TA example
+
+We want to create a TA with two locations, where the second one is final and only reachable after two or more time units. Furthermore, the only clock x can be reset in the first location only after exactly one time unit. To be able to distinguish locations we use the APs of type integer "0" (first location) and "1" (second location) and appropriate actions on ("restart" and "turn_off") of type string on the transitions. The resulting automaton can be created by
+
+```c++
+using TA = tacos::automata::ta::TimedAutomaton<int, std::string>;
+
+auto automaton = TA{{Location{0}, Location{1}},
+		     {"restart", "turn_off"},
+		     Location{0},
+		     {Location{1}},
+		     {"x"},
+		     {
+		       Transition(Location{0}, "restart", Location{0}, {{"x", AtomicClockConstraintT<std::equal<Time>>(1)}}, {"x"}),
+		       Transition(Location{0},
+		                  "turn_off",
+		                  Location{1},
+		                  {{clock, AtomicClockConstraintT<std::greater_equal<Time>>(2)}},
+		                  {})
+                      }
+                     }
+```
 
 ## Creation of MTL-formulas
 

@@ -1,11 +1,4 @@
-# C++ Interface
+TACoS has a C++ API, which can be used by library consumers, as well as a protobuf interace, mainly intended as text input format.
 
-[C++TMP](C++TMP)
-
-* Creation of TAs, MTL formulas
-* How to synthesize the controller
-
-# Protobuf Interface
-[Protobuf](Protobuf)
-* Syntax
-* How to parse input file
+* [C++ API](C++TMP)
+* [Protobuf Interface](Protobuf)

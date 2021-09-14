@@ -11,7 +11,7 @@ A timed automaton (TA) in TACOS is a templated six-tuple consisting of
 * a set of clocks, and
 * a set of transitions.
 
-We use two template-types to define the set of actions on transitions and atomic propositions (APs), which label locations. 
+We use two template-types to define the set of actions on transitions and atomic propositions (APs), which label locations. See [here](#ta-example) for a full example.
 
 ### Locations
 
@@ -57,6 +57,8 @@ A clock constraint can be for instance to define a guarding condition for a disc
 using namespace tacos::automata;
 auto cc = ClockConstraint{"x",AtomicClockConstraintT<std::equal_to<Time>>(3)};
 ```
+
+## TA example(#ta-example)
 
 ## Creation of MTL-formulas
 

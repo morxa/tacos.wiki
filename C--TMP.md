@@ -49,7 +49,7 @@ where `source` and `target` are locations, `action` is an action-type, `guard` i
 
 A clock constraint can be for instance to define a guarding condition for a discrete transition. A clock constraint always compares a clock to a valuation using the relation symbols <,<=,=,>=,> represented by the c++-types `std::less`, `std::less_equal`, `std::equal`, `std::greater_equal`, and `std::greater`. Constants in TACOS are given by native `double` values. A clock constraint comparing a clock x to the valuation 3 can for instance be defined as 
 
-```auto cc = tacos::automata::ClockConstraint{"x", tacos::automata::AtomicClockConstraintT<std::equal_to<tacos::automata::Time>>(3)};```
+    auto cc = tacos::automata::ClockConstraint{"x", tacos::automata::AtomicClockConstraintT<std::equal_to<tacos::automata::Time>>(3)};
 
 
 ## Creation of MTL-formulas

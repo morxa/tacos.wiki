@@ -1,6 +1,6 @@
 The following tutorial is based on the example of the railroad system.
 
-## Creation of TAs
+## Creation of timed automata
 
 A timed automaton (TA) in TACOS is a templated six-tuple consisting of 
 
@@ -11,9 +11,46 @@ A timed automaton (TA) in TACOS is a templated six-tuple consisting of
 * a set of clocks, and
 * a set of transitions.
 
-We use two template-types to define the set of actions on transitions and atomic propositions (APs), which label locations. As clocks in timed automata are always running and the set of clocks is global (i.e., all locations consider the same set of clocks), only a set of APs is required to create a location. A location labeled with "INITIAL" (using `std::string` as the type for APs) is created by
+We use two template-types to define the set of actions on transitions and atomic propositions (APs), which label locations. 
 
-`auto loc1{"INITIAL"};`
+### Locations
+
+As clocks in timed automata are always running and the set of clocks is global (i.e., all locations consider the same set of clocks), only a set of APs is required to create a location. A location labeled with "INITIAL" (using `std::string` as the type for APs) is created by
+
+`auto loc1 = tacos::automata::ta::Location{"INITIAL"};`
+
+Currently, locations do not allow invariant constraints which may limit the continuous behavior, an extension towards this is planned.
+
+### Alphabet
+
+The alphabet given as a set of (templated) actions contains all actions that can be used on discrete transitions for synchronization or validation of specifications.
+
+### Initial location
+
+The initial location represents the initial configuration. Implicitly, all clocks are initialized with the valuation `0`.
+
+### Final locations
+
+All locations marked as being final.
+
+### Clocks
+
+Clocks are identified by strings and represent variables which evolve continuously with slope one.
+
+### Transitions
+
+Transitions allow switching the mode from one location to another (from `source` to `target` location) using an action `action` (which may be used for synchronization). Transitions may be guarded, i.e., a transition can only be taken, if the clock valuations in the source-location satisfy the set of clock-constraints associated with the transition. Additionally, clocks may be reset to zero when taking a transition. A transition can be specified as
+
+`auto t = tacos::automata::ta::Transition{source, action, target, guard, reset};`
+
+where `source` and `target` are locations, `action` is an action-type, `guard` is a set of clock constraints, and `reset` is a set of clocks (a set of `std::string`).
+
+#### Clock constraints
+
+A clock constraint can be for instance to define a guarding condition for a discrete transition. A clock constraint always compares a clock to a valuation using the relation symbols <,<=,=,>=,> represented by the c++-types `std::less`, `std::less_equal`, `std::equal`, `std::greater_equal`, and `std::greater`. Constants in TACOS are given by native `double` values. A clock constraint comparing a clock x to the valuation 3 can for instance be defined as 
+
+`auto cc = tacos::automata::ClockConstraint{"x", tacos::automata::AtomicClockConstraintT<std::equal_to<tacos::automata::Time>>(3)};`
+
 
 ## Creation of MTL-formulas
 

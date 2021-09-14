@@ -37,7 +37,7 @@ The respective controller looks as follows:
 
 ## Robot
 A robot transports goods between stations (based on Viehmann et al.: "Transforming robotic plans with timed
-automata to solve temporal platform constraints". In: IJCAI (2021), (to appear)).
+automata to solve temporal platform constraints". In: IJCAI (2021)).
 To do so, it can _pick_ and _put_ goods, one at a time.
 It has a camera that needs to be enabled 1 sec before the robot performs a _pick_ or a _put_ action. 
 As the camera may overheat, it must not run continuously for longer than 4 sec. 

@@ -90,4 +90,13 @@ auto automaton = TA{{Location{0}, Location{1}},
 
 ## Creation of MTL-formulas
 
+Formulas in metric temporal logic (MTL) in TACOS are used as a specification for controller synthesis. MTL-formulas over atomic propositions (APs, template type) are composed recursively using the following grammar: TBA
+
+### Examples
+
+The single terms (assuming ```std::string``` as a type for APs) can be created (from the namespace ```c++ tacos::logic``` as follows:
+* atomic propositions: ```c++ auto ap = AtomicProposition<std::string>("a");```
+
+
+
 ## Synthesizing a controller

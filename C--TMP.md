@@ -138,7 +138,8 @@ auto spec_ata = tacos::mtl_ata_translation::translate(spec, actions);
 auto spec_ata = tacos::mtl_ata_translation::translate(spec, actions);
 // determines the largest constant used in the TA and in the ATA
 std::size_t K = std::max(plant.get_largest_constant(), spec.get_largest_constant());
-// the last parameter enables incremental labeling during search, otherwise searcher.label() needs to be called
+// the last parameter enables incremental labeling during search, 
+// otherwise searcher.label() needs to be called
 auto searcher = tacos::TreeSearch{plant,spec_ata,controller_actions,environment_actions,K,true};
 // build search tree, label directly. The passed flag enables multithreading if set to true.
 searcher.build_tree(false);

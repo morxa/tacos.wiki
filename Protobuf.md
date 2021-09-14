@@ -91,3 +91,104 @@ This is the product of two automata with four locations each (transitions are om
 ## MTL
 See [mtl.proto](https://github.com/morxa/tacos/blob/main/src/mtl/mtl.proto) for the full specification and [railroad/spec.pbtxt](https://github.com/morxa/tacos/blob/main/examples/railroad/spec.pbtxt) for a full example.
 
+The `MTLFormula` message has a `oneof` field `formula`, which contains on of the possible formula types.
+
+### Constants
+A constant value (true or false) can be specified with the `Constant` message type.
+```protobuf
+constant { value : TRUE }
+```
+
+### AtomicFormula
+An atomic formula consists of a string `symbol`:
+```protobuf
+atomic { symbol: "enter" }
+```
+
+### ConjunctionFormula
+A conjunction consists of repeated `conjuncts`, which in turn can be arbitrary formulas:
+```
+conjunction {
+  conjuncts {
+    constant { value: TRUE }
+  }
+  conjuncts {
+    atomic { symbol: "enter" }
+  }
+  conjuncts {
+    atomic { symbol: "leave" }
+  }
+}
+```
+
+### DisjunctionFormula
+
+A disjunction works the same as way as a conjunction, except that it consists of repeated `disjuncts`:
+```
+disjunction {
+  disjuncts {
+    constant { value: TRUE }
+  }
+  disjuncts {
+    atomic { symbol: "enter" }
+  }
+  disjuncts {
+    atomic { symbol: "leave" }
+  }
+}
+```
+
+### NegationFormula
+A NegationFormula message has a single field `formula`, which is the formula to be negated:
+```
+negation {
+ formula { atomic { symbol: "leave" } }
+}
+```
+
+### Intervals and Endpoints
+
+All temporal modalities have an optional `Interval`, which consists of the optional `Endpoint`s `lower` and `upper`.
+Each `Endpoint` has a `BoundType` and a value:
+```
+interval {
+  upper {
+    value: 2
+    bound_type: STRICT
+  }
+}
+```
+
+
+### UntilFormula and DualUntilFormula
+An UntilFormula and DualUntilFormula consist of sub-formulas `front` and `back`, and an optional Interval `interval`:
+```
+dual_until {
+  front {
+    atomic { symbol: "travel" }
+  }
+  back {
+    negation {
+     formula { atomic { symbol: "finish_open" } }
+    }
+  }
+  interval { lower { value: 1 } }
+}
+```
+which specifies the formula `(enter ~U !(finish_close))`.
+
+### FinallyFormula and GloballyFormula
+Both `FinallyFormula` and `GloballyFormula` have a field `formula` and an optional `interval`:
+```
+finally {
+  formula {
+    atomic { symbol: "travel" }
+  }
+  interval {
+    upper {
+      value: 2
+      bound_type: STRICT
+    }
+  }
+}
+```

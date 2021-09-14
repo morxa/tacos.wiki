@@ -123,3 +123,10 @@ MTL-formulas can be brought to positive normal form using the member-function ``
 
 
 ## Synthesizing a controller
+
+To synthesize a controller, given a plant and an MTL-specification, TACOS employs the approach presented by Bouyer et al.. The method operates in several stages
+
+1 The MTL-specification is transformed into an alternating timed automaton (ATA)
+2 The product of the plant (given as a TA) and the specification-ATA is built
+2 An exhaustive search is performed on the product automaton, nodes in the resulting search tree are labelled throughout the process (whether the specification is satisfied in the respective subtree, or not)
+2 The resulting search tree is traversed to create a controller in case the specification can be satisfied in the root node.

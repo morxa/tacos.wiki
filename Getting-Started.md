@@ -3,6 +3,7 @@ In the following we provide information on how to build TACoS on a Linux system 
 ## Dependencies
 
 The following packages and libraries are needed in order to compile TACoS:
+* a toolchain to build c++-code (Ubuntu: g++, make, also covered by build-essential, Fedora: )
 * cmake (Ubuntu: cmake, Fedora: cmake)
 * boost (Ubuntu: libboost-dev, Fedora: boost-devel)
 * protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
@@ -10,7 +11,7 @@ The following packages and libraries are needed in order to compile TACoS:
 
 The following dependencies are also needed, but will be fetched by cmake if not found on the system:
 * pkg-config (Ubuntu: pkg-config, Fedora: pkgconfig)
-* fmt (Ubuntu: libformat-dev, Fedora: fmt-devel)
+* fmt (Ubuntu: libfmt-dev, Fedora: fmt-devel)
 * spdlog (Ubuntu: libspdlog-dev, Fedora: spdlog-devel)
 * range-v3 (Ubuntu: librange-v3-dev, Fedora: range-v3-devel)
 * tinyxml2 (Ubuntu: tinyxml2-dev, Fedora: tinyxml2-devel)

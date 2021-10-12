@@ -24,7 +24,7 @@ To install all dependencies on Ubuntu, run:
 
 To install all dependencies on Fedora, run:
 
-    sudo dnf install cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
+    sudo dnf install @development-tools cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
 
 ## Compiling
 

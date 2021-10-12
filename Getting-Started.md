@@ -3,7 +3,7 @@ In the following we provide information on how to build TACoS on a Linux system 
 ## Dependencies
 
 The following packages and libraries are needed in order to compile TACoS:
-* a toolchain to build c++-code (Ubuntu: g++, make, also covered by build-essential, Fedora: g++, make)
+* a toolchain to build c++-code (Ubuntu: build-essential, Fedora: @development-tools)
 * cmake (Ubuntu: cmake, Fedora: cmake)
 * boost (Ubuntu: libboost-dev, Fedora: boost-devel)
 * protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)

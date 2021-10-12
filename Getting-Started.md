@@ -20,7 +20,7 @@ The following dependencies are also needed, but will be fetched by cmake if not 
 
 To install all dependencies on Ubuntu, run:
 
-    sudo apt install cmake pkg-config libfmt-dev libspdlog-dev libboost-dev libprotobuf-dev librange-v3-dev graphviz libgraphviz-dev
+    sudo apt install build-essential cmake pkg-config libfmt-dev libspdlog-dev libboost-dev libprotobuf-dev librange-v3-dev graphviz libgraphviz-dev
 
 To install all dependencies on Fedora, run:
 

@@ -6,6 +6,7 @@ The following packages and libraries are needed in order to compile TACoS:
 * a toolchain to build c++-code (Ubuntu: build-essential, Fedora: @development-tools)
 * cmake (Ubuntu: cmake, Fedora: cmake)
 * boost (Ubuntu: libboost-dev, Fedora: boost-devel)
+* boost program options (Ubuntu: libboost-program-options-dev, Fedora: already included in boost-devel)
 * protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
 * graphviz (Ubuntu: libgraphviz-dev, Fedora: graphviz-devel)
 

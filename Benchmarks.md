@@ -62,6 +62,7 @@ Created by running
 ./build_benchmark/test/tacos_benchmark --benchmark_repetitions=5 --benchmark_out_format=json --benchmark_out=benchmark_v1.1.2.json --benchmark_counters_tabular=true
 ```
 ([Download JSON](./Benchmarks/benchmark_v1.1.2.json))
+([PDF](./Benchmarks/benchmark_v1.1.2.pdf))
 
 | run_name                                                                | repetitions | aggregate_name | iterations | real_time             | cpu_time              | time_unit | controller_size     | plant_size | pruned_tree_size   | tree_size          |
 |-------------------------------------------------------------------------|-------------|----------------|------------|-----------------------|-----------------------|-----------|---------------------|------------|--------------------|--------------------|

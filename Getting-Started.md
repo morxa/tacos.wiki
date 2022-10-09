@@ -12,7 +12,7 @@ The following packages and libraries are needed in order to compile TACoS:
 | boost | libboost-dev | boost-devel |
 | boost program options | libboost-program-options-dev | boost-devel |
 | protobuf | libprotobuf-dev | protobuf-devel |
-| graphviz | libgraphviz-dev | graphviz-devel |
+| graphviz |  | graphviz-devel |
 | pkg-config | pkg-config | pkgconfig |
 | fmt | libfmt-dev | fmt-devel |
 | spdlog | libspdlog-dev | spdlog-devel |
@@ -20,13 +20,14 @@ The following packages and libraries are needed in order to compile TACoS:
 | tinyxml2 | tinyxml2-dev | tinyxml2-devel |
 
 
+### Ubuntu
 To install all dependencies on Ubuntu, run:
 
-    sudo apt install build-essential cmake pkg-config libfmt-dev libspdlog-dev libboost-dev libprotobuf-dev librange-v3-dev graphviz libgraphviz-dev
+    sudo apt install build-essential cmake pkg-config  libboost-dev libboost-program-options-dev libprotobuf-dev libgraphviz-dev libfmt-dev libspdlog-dev librange-v3-dev tinyxml2-dev
 
 To install all dependencies on Fedora, run:
 
-    sudo dnf install @development-tools cmake pkg-config fmt-devel spdlog-devel boost-devel protobuf-devel range-v3-devel graphviz-devel
+    sudo dnf install @development-tools gcc-c++ cmake pkgconfig boost-devel protobuf-devel graphviz-devel fmt-devel spdlog-devel range-v3-devel tinyxml2-devel
 
 ## Compiling
 

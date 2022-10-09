@@ -3,20 +3,21 @@ In the following we provide information on how to build TACoS on a Linux system 
 ## Dependencies
 
 The following packages and libraries are needed in order to compile TACoS:
-* a toolchain to build c++-code (Ubuntu: build-essential, Fedora: @development-tools)
-* cmake (Ubuntu: cmake, Fedora: cmake)
-* boost (Ubuntu: libboost-dev, Fedora: boost-devel)
-* boost program options (Ubuntu: libboost-program-options-dev, Fedora: already included in boost-devel)
-* protobuf (Ubunu: libprotobuf-dev, Fedora: protobuf-devel)
-* graphviz (Ubuntu: libgraphviz-dev, Fedora: graphviz-devel)
 
-The following dependencies are also needed, but will be fetched by cmake if not found on the system:
-* pkg-config (Ubuntu: pkg-config, Fedora: pkgconfig)
-* fmt (Ubuntu: libfmt-dev, Fedora: fmt-devel)
-* spdlog (Ubuntu: libspdlog-dev, Fedora: spdlog-devel)
-* range-v3 (Ubuntu: librange-v3-dev, Fedora: range-v3-devel)
-* tinyxml2 (Ubuntu: tinyxml2-dev, Fedora: tinyxml2-devel)
-* Catch2 (Fedora: catch-devel)
+| Tool | Ubuntu Package | Fedora Package |
+|------|----------------|----------------|
+|  development tool chain | build-essential | @development-tools |
+| compiler | build-essential | gcc-c++ |
+| cmake | cmake | cmake |
+| boost | libboost-dev | boost-devel |
+| boost program options | libboost-program-options-dev | boost-devel |
+| protobuf | libprotobuf-dev | protobuf-devel |
+| graphviz | libgraphviz-dev | graphviz-devel |
+| pkg-config | pkg-config | pkgconfig |
+| fmt | libfmt-dev | fmt-devel |
+| spdlog | libspdlog-dev | spdlog-devel |
+| range-v3 | librange-v3-dev | range-v3-devel |
+| tinyxml2 | tinyxml2-dev | tinyxml2-devel |
 
 
 To install all dependencies on Ubuntu, run:

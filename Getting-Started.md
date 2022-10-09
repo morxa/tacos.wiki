@@ -27,7 +27,7 @@ To install all dependencies on Ubuntu, run:
 
 To install all dependencies on Fedora, run:
 
-    sudo dnf install @development-tools gcc-c++ cmake pkgconfig boost-devel protobuf-devel graphviz-devel fmt-devel spdlog-devel range-v3-devel tinyxml2-devel git doxygen
+    sudo dnf install @development-tools gcc-c++ cmake pkgconfig boost-devel protobuf-compiler protobuf-devel graphviz-devel fmt-devel spdlog-devel range-v3-devel tinyxml2-devel git doxygen
 
 ## Compiling
 

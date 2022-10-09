@@ -23,7 +23,7 @@ The following packages and libraries are needed in order to compile TACoS:
 ### Ubuntu
 To install all dependencies on Ubuntu, run:
 
-    sudo apt install build-essential cmake pkg-config  libboost-dev libboost-program-options-dev libprotobuf-dev libgraphviz-dev libfmt-dev libspdlog-dev librange-v3-dev tinyxml2-dev
+    sudo apt install build-essential cmake pkg-config  libboost-dev libboost-program-options-dev libprotobuf-dev libgraphviz-dev libfmt-dev libspdlog-dev librange-v3-dev libtinyxml2-dev
 
 To install all dependencies on Fedora, run:
 

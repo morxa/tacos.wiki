@@ -23,6 +23,8 @@ TACoS is a CMake-based project with a default out-of-source build. To compile th
 
 2. Build the project:
 
-        cmake --build build # optionally add -j`nproc` to build with multiple parallel jobs
+        cmake --build build -j`nproc`
+
+If the compiler runs out of memory, you may want to reduce the number of parallel jobs (e.g., `-j1` to run only one job at a time).
 
 The resulting binaries and libaries will be in `./build`.

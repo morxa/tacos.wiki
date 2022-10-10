@@ -58,6 +58,7 @@ Finally, you may also investigate the search tree interactively:
   -p examples/railroad/plant.pbtxt \
   -s examples/railroad/spec.pbtxt \
   -c start_open -c finish_open -c start_close -c finish_close \
-  --debug railroad_debug.pdf
+  --visualize-search-tree railroad_debug.pdf \
+  --debug
 ```
 This will first complete the search and then allow you to selectively unfold the search tree, while updating `railroad_debug.pdf` on every iteration. The tool will guide you through the debugging process.

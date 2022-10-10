@@ -40,16 +40,24 @@ You can also visualize the controller with dot:
   --hide-controller-labels
 ```
 
+This will create a rendered dot graph `railroad_controller.png`. You may also use `pdf` or `dot` as output format.
 The option `--hide-controller-labels` hides the node labels. This makes the controller more readable, but omits some information.
 
-To run the search on the railroad problem and visualize both the controller and the resulting controller, run:
+You can also visualize the search graph, which is particularly useful for debugging:
 ```
-./build/src/app/tacos -p examples/railroad/plant.pbtxt -s examples/railroad/spec.pbtxt -c start_open -c finish_open -c start_close -c finish_close --visualize-controller railroad_controller.png --hide-controller-labels --visualize-search-tree railroad_search.png
+./build/src/app/tacos \
+  -p examples/railroad/plant.pbtxt \
+  -s examples/railroad/spec.pbtxt \
+  -c start_open -c finish_open -c start_close -c finish_close \
+  --visualize-search-tree railroad_search.png
 ```
 
-### Interactive debugging
-To debug the search interactively, run:
+Finally, you may also investigate the search tree interactively:
 ```
-./build/src/app/tacos -p examples/railroad/plant.pbtxt -s examples/railroad/spec.pbtxt -c start_open -c finish_open -c start_close -c finish_close --visualize-search-tree railroad_debug.pdf -d
+./build/src/app/tacos \
+  -p examples/railroad/plant.pbtxt \
+  -s examples/railroad/spec.pbtxt \
+  -c start_open -c finish_open -c start_close -c finish_close \
+  --debug
 ```
 This will first complete the search and then allow you to selectively unfold the search tree, while updating `railroad_debug.pdf` on every iteration. The tool will guide you through the debugging process.

@@ -10,7 +10,7 @@ A timed automaton (TA) in TACOS is a templated six-tuple consisting of
 * a set of clocks, and
 * a set of transitions.
 
-We use two template-types to define the set of actions on transitions and atomic propositions (APs), which label locations. See [here](#ta-example) for a full example.
+We use two template types to define the set of actions on transitions and atomic propositions (APs), which label locations. See [here](#ta-example) for a full example.
 
 ### Locations
 
@@ -20,7 +20,7 @@ As clocks in timed automata are always running and the set of clocks is global (
 auto loc1 = tacos::automata::ta::Location{"INITIAL"};
 ```
 
-Currently, locations do not allow invariant constraints which may limit the continuous behavior, an extension towards this is planned.
+Currently, locations do not allow invariant constraints.
 
 ### Alphabet
 
@@ -40,7 +40,7 @@ Clocks are identified by strings and represent variables which evolve continuous
 
 ### Transitions
 
-Transitions allow switching the mode from one location to another (from `source` to `target` location) using an action `action` (which may be used for synchronization). Transitions may be guarded, i.e., a transition can only be taken, if the clock valuations in the source-location satisfy the set of clock-constraints associated with the transition. Additionally, clocks may be reset to zero when taking a transition. A transition can be specified as
+Transitions allow switching the mode from one location to another (from `source` to `target` location) using an action `action` (which may be used for synchronization). Transitions may be guarded, i.e., a transition can only be taken if the clock valuations in the source location satisfy the set of clock constraints associated with the transition. Additionally, clocks may be reset to zero when taking a transition. A transition can be specified as
 
 ```c++
 auto t = tacos::automata::ta::Transition{source, action, target, guard, reset};
@@ -50,7 +50,7 @@ where `source` and `target` are locations, `action` is an action-type, `guard` i
 
 #### Clock constraints
 
-A clock constraint can be for instance to define a guarding condition for a discrete transition. A clock constraint always compares a clock to a valuation using the relation symbols <,<=,=,>=,> represented by the c++-types `std::less`, `std::less_equal`, `std::equal`, `std::greater_equal`, and `std::greater`. Constants in TACOS are given by native `double` values. A clock constraint comparing a clock x to the valuation 3 can for instance be defined as 
+A clock constraint can be for instance to define a guarding condition for a discrete transition. A clock constraint always compares a clock to a valuation using the relation symbols <,<=,=,>=,> represented by the c++-types `std::less`, `std::less_equal`, `std::equal`, `std::greater_equal`, and `std::greater`. Clock constraints may only use integer values (even though the type is `double` for technical reasons). A clock constraint comparing a clock x to the valuation 3 can for instance be defined as 
 
 ```c++
 using namespace tacos::automata;
@@ -88,9 +88,9 @@ auto automaton = TA{{Location{0}, Location{1}},
                      };
 ```
 
-## MTL-formulas
+## MTL Formulas
 
-Formulas in metric temporal logic (MTL) in TACOS are used as a specification for controller synthesis. MTL-formulas over atomic propositions (APs, template type) are composed recursively using the following grammar: TBA
+Formulas in metric temporal logic (MTL) in TACoS are used as a specification for controller synthesis. MTL formulas over atomic propositions (APs, template type) are composed recursively using negation, conjunction, disjunction, until, and dual until operators.
 
 We use the usual c++-operators as much as possible with the usual semantics (see [here](#examples) for examples).
 

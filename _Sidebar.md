@@ -1,6 +1,6 @@
 * [Home](Home)
 * [Getting started](Getting-started)
-* [Tutorial](Tutorial)
+* [Using TACoS](Using-TACoS)
 * [Case studies](Case-Studies)
   * [Railroad](Case-Studies#railroad)
   * [Robot](Case-Studies#robot)

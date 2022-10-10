@@ -1,7 +1,7 @@
 Welcome to the wiki-page of the tool TACoS!
 
 * [Getting started](Getting-started)
-* [Tutorial](Tutorial)
+* [Using TACoS](Using-TACoS)
 * [Case studies](Case-Studies)
   * [Railroad](Case-Studies#railroad)
   * [Robot](Case-Studies#robot)

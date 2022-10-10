@@ -31,6 +31,7 @@ By default, the tool synthesizes a controller, but does not save or display the 
 ```
 
 You can also visualize the controller with dot:
+```
 ./build/src/app/tacos \
   -p examples/railroad/plant.pbtxt \
   -s examples/railroad/spec.pbtxt \

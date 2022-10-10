@@ -13,8 +13,33 @@ You need to specify at least the following:
 
 For the plant and the specification, see the [Protobuf documentation](Protobuf) for details how to write the proto files. The controllable actions are directly given on the command line. Assuming the plant file is `examples/railroad/plant.pbtxt` and the specification is `examples/railroad/spec.pbtxt`, you can synthesize a controller as follows:
 ```
-./build/src/app/tacos -p examples/railroad/plant.pbtxt -s examples/railroad/spec.pbtxt -c start_open -c finish_open -c start_close -c finish_close
+./build/src/app/tacos \
+  -p examples/railroad/plant.pbtxt \
+  -s examples/railroad/spec.pbtxt \
+  -c start_open -c finish_open -c start_close -c finish_close
 ```
+
+This will run the synthesis  on the plant `examples/railroad/plant.pbtxt` with specification `examples/railroad/spec.pbtxt` and controllable actions `start_open`, `finish_open`, `start_close`, and `finish_close`.
+
+By default, the tool synthesizes a controller, but does not save or display the resulting controller. To write the controller to a proto file, add `-o controller.pbtxt` to the call, e.g.,:
+```
+./build/src/app/tacos \
+  -p examples/railroad/plant.pbtxt \
+  -s examples/railroad/spec.pbtxt \
+  -c start_open -c finish_open -c start_close -c finish_close \
+  -o controller.pbtxt
+```
+
+You can also visualize the controller with dot:
+./build/src/app/tacos \
+  -p examples/railroad/plant.pbtxt \
+  -s examples/railroad/spec.pbtxt \
+  -c start_open -c finish_open -c start_close -c finish_close \
+  --visualize-controller railroad_controller.png \
+  --hide-controller-labels
+```
+
+The option `--hide-controller-labels` hides the node labels. This makes the controller more readable, but omits some information.
 
 To run the search on the railroad problem and visualize both the controller and the resulting controller, run:
 ```

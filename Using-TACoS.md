@@ -1,5 +1,5 @@
 TACoS has a C++ API, which can be used by library consumers, as well as a protobuf interface, mainly intended as text input format.
-
+For more details, visit the separate pages that explain the APIs:
 * [C++ API](CPP-API)
 * [Protobuf Interface](Protobuf)
 

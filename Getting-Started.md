@@ -34,3 +34,9 @@ You can also download a pre-built container image from [quay.io](https://quay.io
 ```
 docker pull quay.io/morxa/tacos
 ```
+You can run a shell in the container, which allows you to run the same commands as explained on [Using TACoS](Using-TACoS):
+```
+docker run --rm -ti quay.io/morxa/tacos bash
+```
+
+You may also use alternative container runtimes such as [podman](https://podman.io/).

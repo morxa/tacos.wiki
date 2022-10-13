@@ -1,4 +1,4 @@
-In the following we provide information on how to build TACoS on a Linux system (e.g., Fedora or Ubuntu). Note that for other unix-based systems the commands and required packages may vary.
+On this page, we explain how to build TACoS on a Linux system (e.g., Fedora or Ubuntu). On other systems, the commands and required packages may vary.
 
 ## Dependencies
 
